@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalle del Producto - Food Store</title>
+  <link rel="stylesheet" href="../../../style.css" />
+</head>
+<body class="store-body">
+
+  <header class="navbar">
+    <a href="/src/pages/store/home/home.html" class="navbar-brand">
+      <span class="navbar-brand-icon">🍕</span>
+      <span class="navbar-brand-name">Food Store</span>
+    </a>
+    <nav id="navbar-links" class="navbar-links">
+      <a href="/src/pages/store/home/home.html" class="nav-link">Inicio</a>
+      <a href="/src/pages/store/orders/orders.html" class="nav-link">Mis Pedidos</a>
+      <a href="/src/pages/store/cart/cart.html" class="nav-link nav-link-cart">
+        🛒 Carrito
+        <span id="cart-badge" class="cart-badge"></span>
+      </a>
+    </nav>
+    <div class="navbar-user">
+      <span id="navbar-username" class="navbar-username"></span>
+      <button id="logoutButton" class="btn-logout" type="button">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <main id="product-detail-container" class="product-detail-layout">
+  </main>
+
+  <script type="module" src="./productDetail.ts"></script>
+  <script type="module" src="../../../main.ts"></script>
+  <script type="module" src="../store.ts"></script>
+</body>
+</html>

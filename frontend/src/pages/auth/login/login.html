@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodStore - Login</title>
+    <link rel="stylesheet" href="../../../style.css">
+</head>
+
+<body>
+    <div class="container-card">
+        <h1 class="titulo">Food Store</h1>
+        <h2 class="subtitulo">Iniciar Sesión</h2>
+
+        <form id="login">
+            <div class="login-register-form-input">
+              <label for="email">Email:</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="info@foodstore.com"
+                required
+              />
+            </div>
+      
+            <div class="login-register-form-input">
+              <label for="password">Contraseña:</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                required
+              />
+            </div>
+      
+            <button type="submit" class="btn-submit">Ingresar</button>
+      
+          </form>
+
+          <div id="mensaje"></div>
+
+          <p class="redirect-link">
+            ¿No tenés cuenta? <a href="/src/pages/auth/registro/registro.html">Registrate acá</a>
+          </p>
+          <br>
+          <br>
+          <p>Cuentas de prueba:</p>
+          <p>Admin: admin@admin.com / 123456</p>
+          <p>Cliente: cliente@food.com / cliente123</p>
+
+    </form>
+
+    <script type="module" src="./login.ts"></script>
+    <script type="module" src="../../../main.ts"></script>
+</body>
+
+</html>

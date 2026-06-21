@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodStore - Carrito</title>
+  <link rel="stylesheet" href="../../../style.css" />
+</head>
+<body class="store-body">
+
+  <!-- ── HEADER / NAVBAR ─────────────── -->
+  <header class="navbar">
+    <a href="/src/pages/store/home/home.html" class="navbar-brand">
+      <span class="navbar-brand-icon">🍕</span>
+      <span class="navbar-brand-name">Food Store</span>
+    </a>
+
+    <nav id="navbar-links" class="navbar-links">
+      <a href="/src/pages/store/home/home.html" class="nav-link">Inicio</a>
+      <a href="/src/pages/store/orders/orders.html" class="nav-link">Mis Pedidos</a>
+      <a href="/src/pages/store/cart/cart.html" class="nav-link nav-link-cart active">
+        🛒 Carrito
+        <span id="cart-badge" class="cart-badge"></span>
+      </a>
+    </nav>
+
+    <div class="navbar-user">
+      <span id="navbar-username" class="navbar-username">Usuario no registrado</span>
+      <button id="logoutButton" class="btn-logout" type="button">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <!-- ── LAYOUT CARRITO ─────────────────────────────────── -->
+  <div class="cart-layout">
+
+    <!-- ── COLUMNA IZQUIERDA: items ──────────────────────── -->
+    <div class="cart-left">
+      <h2 class="products-title">Mi Carrito</h2>
+      <!-- Contenedor de items del carrito  -->
+      <div id="cart-container" class="cart-items"></div>
+    </div>
+
+    <!-- ── COLUMNA DERECHA: resumen ──────────────────────── -->
+    <aside id="cart-summary" class="cart-summary">
+      <h3 class="cart-summary-title">Resumen del Pedido</h3>
+
+      <div class="cart-summary-rows">
+        <div class="cart-summary-row">
+          <span>Subtotal:</span>
+          <span id="summary-subtotal"></span>
+        </div>
+        <div class="cart-summary-row">
+          <span>Envío:</span>
+          <span id="summary-envio"></span>
+        </div>
+      </div>
+
+      <hr class="cart-summary-divider" />
+
+      <div class="cart-summary-row cart-summary-total">
+        <span>Total:</span>
+        <span id="summary-total"></span>
+      </div>
+
+      <button id="btn-checkout" class="btn-submit" type="button">Proceder al Pago</button>
+      <button id="vaciar-carrito" class="btn-vaciar" type="button">Vaciar Carrito</button>
+    </aside>
+
+  </div>
+
+  <!-- ── MODAL CHECKOUT ──────────────────────── -->
+  <div id="modal-checkout" class="popup-modal-overlay admin-hidden">
+    <form id="checkout-form" class="popup-modal">
+      <div class="popup-modal-header">
+        <h3 class="popup-modal-title">Completar Pedido</h3>
+        <button class="popup-modal-close" type="button" id="btn-close-checkout">✕</button>
+      </div>
+
+      <div class="login-register-form-input">
+        <label for="checkout-telefono">Teléfono</label>
+        <input type="tel" id="checkout-telefono" name="telefono" placeholder="123345678" required />
+      </div>
+
+      <div class="login-register-form-input">
+        <label for="checkout-direccion">Dirección de Entrega</label>
+        <textarea id="checkout-direccion" name="direccion" class="admin-textarea"
+          placeholder="Calle, número, piso, depto" required></textarea>
+      </div>
+
+      <div class="login-register-form-input">
+        <label for="checkout-pago">Método de Pago</label>
+        <select id="checkout-pago" name="formaPago" required>
+          <option value="" disabled selected>Seleccione un método</option>
+          <option value="EFECTIVO">Efectivo</option>
+          <option value="TARJETA">Tarjeta</option>
+          <option value="TRANSFERENCIA">Transferencia</option>
+        </select>
+      </div>
+
+      <div class="login-register-form-input">
+        <label for="checkout-notas">Notas adicionales (opcional)</label>
+        <textarea id="checkout-notas" name="notas" class="admin-textarea"
+          placeholder="Instrucciones especiales, timbre, etc."></textarea>
+      </div>
+
+      <hr class="cart-summary-divider" />
+
+      <div class="admin-order-total-row">
+        <span class="admin-order-total-label">Total a pagar:</span>
+        <span class="admin-order-total-value" id="checkout-total"></span>
+      </div>
+
+      <div id="mensaje-checkout"></div>
+      <button class="btn-admin-new" type="submit">Confirmar Pedido</button>
+    </form>
+  </div>
+
+  <script type="module" src="./cart.ts"></script>
+  <script type="module" src="../../../main.ts"></script>
+  <script type="module" src="../store.ts"></script>
+
+</body>
+</html>

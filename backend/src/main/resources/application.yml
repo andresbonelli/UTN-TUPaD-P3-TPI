@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: TPI
+
+  profiles:
+    active: dev
+
+  datasource:
+    url: "jdbc:h2:file:./data/jpa_db;AUTO_SERVER=TRUE;DB_CLOSE_DELAY=-1"
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+logging:
+  level:
+    org.springframework: warn
+
+security:
+  jwt:
+    expiration-time: 86400000
+
+app:
+  cors:
+    alowed-origins: "http://localhost:5173,http://127.0.0.1:5173,http://0.0.0.0:8080"

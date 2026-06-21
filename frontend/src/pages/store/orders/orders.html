@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodStore - Mis Pedidos</title>
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="store-body">
+
+  <header class="navbar">
+    <a href="/src/pages/store/home/home.html" class="navbar-brand">
+      <span class="navbar-brand-icon">🍕</span>
+      <span class="navbar-brand-name">Food Store</span>
+    </a>
+    <nav id="navbar-links" class="navbar-links">
+      <a href="/src/pages/store/home/home.html" class="nav-link">Inicio</a>
+      <a href="/src/pages/store/orders/orders.html" class="nav-link active">Mis Pedidos</a>
+      <a href="/src/pages/store/cart/cart.html" class="nav-link nav-link-cart">
+        🛒 Carrito
+        <span id="cart-badge" class="cart-badge"></span>
+      </a>
+    </nav>
+    <div class="navbar-user">
+      <span id="navbar-username" class="navbar-username">Usuario</span>
+      <button id="logoutButton" class="btn-logout" type="button">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <div class="cart-layout">
+    <div class="cart-left" style="max-width: 100%; flex: 1;">
+
+      <div class="admin-page-header">
+        <h2 class="products-title">Mis Pedidos</h2>
+        <select id="filtro-estado" class="store-select">
+          <option value="">Todos</option>
+          <option value="PENDIENTE">Pendiente</option>
+          <option value="CONFIRMADO">Confirmado</option>
+          <option value="TERMINADO">Terminado</option>
+          <option value="CANCELADO">Cancelado</option>
+        </select>
+      </div>
+
+      <div id="orders-container" class="orders-list"></div>
+
+    </div>
+  </div>
+
+  <!-- Popup modal detalle (solo lectura) -->
+  <div id="popup-modal" class="popup-modal-overlay admin-hidden">
+    <div class="popup-modal">
+      <div class="popup-modal-header">
+        <h3 class="popup-modal-title">Pedido <span id="modal-pedido-id"></span></h3>
+        <button class="popup-modal-close" type="button" id="btn-close-modal">✕</button>
+      </div>
+
+      <!-- Badge estado + fecha -->
+      <div class="popup-modal-header">
+        <span id="popup-estado-badge"></span>
+        <span class="modal-fecha">🗓 <span id="modal-fecha"></span></span>
+      </div>
+
+      <!-- Info de entrega -->
+      <div class="admin-order-info-block">
+        <h4 class="popup-section-title">📍 Información de Entrega</h4>
+        <p><strong>Dirección:</strong> <span id="modal-direccion"></span></p>
+        <p><strong>Teléfono:</strong> <span id="modal-telefono"></span></p>
+        <p><strong>Método de pago:</strong> <span id="modal-pago"></span></p>
+      </div>
+
+      <!-- Productos -->
+      <div class="admin-order-info-block" style="background: none; padding: 0;">
+        <h4 class="admin-order-products-title">Productos: </h4>
+        <div id="popup-productos" class="admin-order-products"></div>
+        <hr class="cart-summary-divider" />        
+        <div class="admin-order-total-row">
+          <span class="admin-order-total-label">Total:</span>
+          <span class="admin-order-total-value" id="modal-total"></span>
+        </div>
+      </div>
+      <div id="popup-status-msg"></div>
+
+
+      <!-- Mensaje de estado -->
+    </div>
+  </div>
+
+  <script type="module" src="./orders.ts"></script>
+  <script type="module" src="../../../main.ts"></script>
+  <script type="module" src="../store.ts"></script>
+</body>
+</html>

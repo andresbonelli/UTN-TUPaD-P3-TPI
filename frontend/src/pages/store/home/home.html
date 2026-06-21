@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodStore - Inicio</title>
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="store-body">
+
+  <!-- ── HEADER / NAVBAR ─────────────────────────────────── -->
+  <header class="navbar">
+    <a href="/src/pages/store/home/home.html" class="navbar-brand">
+      <span class="navbar-brand-icon">🍕</span>
+      <span class="navbar-brand-name">Food Store</span>
+    </a>
+
+    <nav id="navbar-links" class="navbar-links">
+      <a href="/src/pages/store/home/home.html" class="nav-link active">Inicio</a>
+      <a href="/src/pages/store/orders/orders.html" class="nav-link">Mis Pedidos</a>
+      <a href="/src/pages/store/cart/cart.html" class="nav-link nav-link-cart">
+        🛒 Carrito
+        <span id="cart-badge" class="cart-badge"></span>
+      </a>
+    </nav>
+
+    <div class="navbar-user">
+      <span id="navbar-username" class="navbar-username">Usuario no registrado</span>
+      <button id="logoutButton" class="btn-logout" type="button">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <!-- ── LAYOUT PRINCIPAL ────────────────────────────────── -->
+  <div class="store-layout">
+
+    <!-- ── ASIDE: Categorías ─────────────────────────────── -->
+    <aside class="sidebar">
+      <h2 class="sidebar-title">Categorías</h2>
+      <p class="sidebar-subtitle">Filtrá por categoría</p>
+      <ul id="category-list" class="category-list">
+        <li id="ver-todos" class="category-item" data-category="all">
+          Todos los productos
+        </li>
+      </ul>
+    </aside>
+
+    <!-- ── MAIN: Productos ───────────────────────────────── -->
+    <main class="store-main">
+
+      <!-- Barra superior: búsqueda + filtros -->
+      <div class="store-toolbar">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input
+            id="search-input"
+            type="text"
+            class="search-input"
+            placeholder="Buscar productos..."
+          />
+        </div>
+        <div class="toolbar-selects">
+          <select id="sort-select" class="store-select">
+            <option value="">Ordenar por</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+            <option value="precio-asc">Menor precio</option>
+            <option value="precio-desc">Mayor precio</option>
+          </select>
+        </div>
+
+      </div>
+      <!-- Título de sección + contador -->
+      <div class="products-header">
+        <h2 id="products-title" class="products-title">Todos los Productos</h2>
+        <span id="products-count" class="products-count"></span>
+      </div>
+      <!-- Grid de cards con productos -->
+      <div id="contenedor-productos" class="products-grid"></div>
+    </main>
+  </div>
+  <script type="module" src="./home.ts"></script>
+  <script type="module" src="../../../main.ts"></script>
+  <script type="module" src="../store.ts"></script>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodStore – Categorías</title>
+  <link rel="stylesheet" href="../../../style.css" />
+</head>
+<body class="store-body">
+
+  <header class="navbar">
+    <a href="/src/pages/store/home/home.html" class="navbar-brand">
+      <span class="navbar-brand-icon">🍕</span>
+      <span class="navbar-brand-name">Food Store</span>
+    </a>
+    <nav class="navbar-links">
+      <a href="/src/pages/store/home/home.html" class="nav-link">Tienda</a>
+      <a href="/src/pages/admin/home/home.html" class="nav-link active">Panel Admin</a>
+    </nav>
+    <div class="navbar-user">
+      <span id="navbar-username" class="navbar-username">admin admin</span>
+      <button id="logoutButton" class="btn-logout" type="button">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <div class="store-layout">
+
+    <aside class="sidebar">
+      <h2 class="sidebar-title">Administración</h2>
+      <p class="sidebar-subtitle">Panel de control</p>
+      <ul class="category-list">
+        <li class="category-item" onclick="location.href='/src/pages/admin/home/home.html'">
+          <span class="category-dot"></span>
+          Dashboard
+        </li>
+        <li class="category-item active">
+          <span class="category-dot"></span>
+          Categorías
+        </li>
+        <li class="category-item" onclick="location.href='/src/pages/admin/products/products.html'">
+          <span class="category-dot"></span>
+          Productos
+        </li>
+        <li class="category-item" onclick="location.href='/src/pages/admin/orders/orders.html'">
+          <span class="category-dot"></span>
+          Pedidos
+        </li>
+        <li class="category-item category-item-ver-tienda" onclick="location.href='/src/pages/store/home/home.html'">
+          <span class="category-dot"></span>
+          Ver Tienda
+        </li>
+      </ul>
+    </aside>
+
+    <main class="store-main">
+
+      <div class="admin-page-header">
+        <h2 class="products-title">Gestión de Categorías</h2>
+        <button class="btn-admin-new" type="button" id="btn-nueva-categoria">+ Nueva Categoría</button>
+      </div>
+
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-categorias">
+            <tr>
+              <td>1</td>
+              <td>Hamburguesas</td>
+              <td>Es una categoría de ...</td>
+              <td class="admin-table-actions">
+                <button class="btn-admin-edit" type="button">Editar</button>
+                <button class="btn-admin-delete" type="button">Eliminar</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal Nueva / Editar Categoría -->
+  <div id="modal-categoria" class="popup-modal-overlay admin-hidden">
+    <form id="create-category" class="popup-modal">
+      <div class="popup-modal-header">
+        <h3 id="modal-categoria-title" class="popup-modal-title">Nueva Categoría</h3>
+        <button class="popup-modal-close" type="button" id="btn-close-modal-categoria">✕</button>
+      </div>
+      <div class="login-register-form-input">
+        <label for="nombre">Nombre</label>
+        <input required type="text" id="nombre" name="nombre" placeholder="Ej: Pizzas" />
+      </div>
+      <div class="login-register-form-input" style="margin-top: 16px;">
+        <label for="descripcion">Descripción</label>
+        <textarea  required id="descripcion" name="descripcion" class="admin-textarea"  placeholder="Descripción de la categoría..."></textarea>
+      </div>
+      <button class="btn-submit" type="submit" style="margin-top: 24px;">Guardar</button>
+      <div id="mensaje" class="popup-modal-message"></div>
+    </form>
+  </div>
+
+  <script type="module" src="./categories.ts"></script>
+  <script type="module" src="../admin.ts"></script>
+  <script type="module" src="../../../main.ts"></script>
+</body>
+</html>
