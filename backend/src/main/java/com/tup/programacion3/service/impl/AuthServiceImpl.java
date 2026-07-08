@@ -48,8 +48,8 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public LoginResponseDTO login(LoginRequestDTO request) throws CredencialesInvalidasException {
-        Optional<Usuario> usuario = usuarioRepository.findByMail(request.mail());
-        if (usuario.isEmpty() || usuario.get().isEliminado()) {
+        Optional<Usuario> usuario = usuarioRepository.findByMailAndEliminadoIsFalse(request.mail());
+        if (usuario.isEmpty()) {
             throw new CredencialesInvalidasException();
         }
         verificarClave(request, usuario.get());

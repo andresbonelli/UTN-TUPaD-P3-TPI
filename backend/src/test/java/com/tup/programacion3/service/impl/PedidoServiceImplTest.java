@@ -97,8 +97,8 @@ class PedidoServiceImplTest {
         assertEquals(testResponse.fecha(), result.fecha());
         // confirmar que se actualizo el stock del producto
         assertEquals(
-                testResponse.detalles().get(0).producto().stock() - testRequest.detalles().get(0).cantidad(),
-                result.detalles().get(0).producto().stock()
+                testResponse.detalles().getFirst().producto().stock() - testRequest.detalles().getFirst().cantidad(),
+                result.detalles().getFirst().producto().stock()
         );
     }
 
@@ -140,23 +140,23 @@ class PedidoServiceImplTest {
         var result = service.findAll();
         // Assert
         assertNotNull(result);
-        assertEquals(testResponse, result.get(0));
-        assertNotNull(result.get(0).detalles());
+        assertEquals(testResponse, result.getFirst());
+        assertNotNull(result.getFirst().detalles());
     }
 
     @Test
     void findByUsuarioId() {
         // Arrange
-        when(repository.findByUsuarioId(testUsuario.getId())).thenReturn(Collections.singletonList(testPedido));
+        when(repository.findByUsuarioIdAndEliminadoIsFalse(testUsuario.getId())).thenReturn(Collections.singletonList(testPedido));
         // Act
         var result = service.findByUsuarioId(testUsuario.getId());
         // Assert
         assertNotNull(result);
-        assertEquals(testResponse.id(), result.get(0).id());
-        assertEquals(testResponse.estado(), result.get(0).estado());
-        assertEquals(testResponse.formaPago(), result.get(0).formaPago());
-        assertEquals(testResponse.fecha(), result.get(0).fecha());
-        assertEquals(testResponse.detalles(), result.get(0).detalles());
+        assertEquals(testResponse.id(), result.getFirst().id());
+        assertEquals(testResponse.estado(), result.getFirst().estado());
+        assertEquals(testResponse.formaPago(), result.getFirst().formaPago());
+        assertEquals(testResponse.fecha(), result.getFirst().fecha());
+        assertEquals(testResponse.detalles(), result.getFirst().detalles());
     }
 
 
@@ -175,8 +175,8 @@ class PedidoServiceImplTest {
         assertEquals(testResponse.estado(), result.estado());
         assertEquals(testResponse.formaPago(), result.formaPago());
         assertEquals(testResponse.fecha(), result.fecha());
-        assertEquals(1, result.detalles().get(0).cantidad());
-        assertEquals(BigDecimal.valueOf(10), result.detalles().get(0).subTotal());
+        assertEquals(1, result.detalles().getFirst().cantidad());
+        assertEquals(BigDecimal.valueOf(10), result.detalles().getFirst().subTotal());
     }
 
     @Test

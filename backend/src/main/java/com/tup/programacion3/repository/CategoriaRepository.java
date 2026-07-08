@@ -9,6 +9,6 @@ import java.util.Optional;
 
 @Repository
 public interface CategoriaRepository extends JpaRepository<Categoria, Long> {
-    @Query("SELECT c FROM Categoria c WHERE UPPER(TRIM(c.nombre)) = UPPER(TRIM(:nombre))")
+    @Query("SELECT c FROM Categoria c WHERE c.eliminado IS FALSE AND UPPER(TRIM(c.nombre)) = UPPER(TRIM(:nombre))")
     Optional<Categoria> findByNombreIgnoreCase(String nombre);
 }

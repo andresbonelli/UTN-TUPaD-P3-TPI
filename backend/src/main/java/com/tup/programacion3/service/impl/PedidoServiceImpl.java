@@ -14,7 +14,6 @@ import com.tup.programacion3.repository.UsuarioRepository;
 import com.tup.programacion3.service.PedidoService;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
-import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -60,15 +59,13 @@ public class PedidoServiceImpl extends AbstractService<Pedido> implements Pedido
     @Override
     public List<PedidoResponseDTO> findAll() {
         return repository.findAllWithDetails().stream()
-                .filter(p -> !p.isEliminado())
                 .map(p -> PedidoResponseDTO.toDto(p, true))
                 .toList();
     }
 
     @Override
     public List<PedidoResponseDTO> findByUsuarioId(long usuarioId) {
-        return repository.findByUsuarioId(usuarioId).stream()
-                .filter(p -> !p.isEliminado())
+        return repository.findByUsuarioIdAndEliminadoIsFalse(usuarioId).stream()
                 .map(p -> PedidoResponseDTO.toDto(p, false))
                 .toList();
     }

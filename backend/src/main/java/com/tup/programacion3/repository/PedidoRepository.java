@@ -14,10 +14,10 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
     /**
      * Obtener todos los pedidos con sus detalles.
      */
-    @Query("SELECT p FROM Pedido p LEFT JOIN FETCH p.detallePedidos")
+    @Query("SELECT p FROM Pedido p LEFT JOIN FETCH p.detallePedidos WHERE p.eliminado IS FALSE")
     List<Pedido> findAllWithDetails();
 
-    List<Pedido> findByUsuarioId(Long id);
+    List<Pedido> findByUsuarioIdAndEliminadoIsFalse(Long id);
 
     /**
      * Verifica si existe al menos un pedido que contiene un producto específico

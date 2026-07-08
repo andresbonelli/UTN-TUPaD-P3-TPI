@@ -5,7 +5,6 @@ import com.tup.programacion3.dto.usuario.UsuarioResponseDTO;
 import com.tup.programacion3.exception.EntidadExistenteException;
 import com.tup.programacion3.model.entities.Usuario;
 import com.tup.programacion3.model.enums.Rol;
-import com.tup.programacion3.repository.PedidoRepository;
 import com.tup.programacion3.repository.UsuarioRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -71,7 +70,7 @@ class UsuarioServiceImplTest {
     @Test
     void save() throws EntidadExistenteException {
         // Arrange
-        when(repository.findByMail(testRequest.mail())).thenReturn(Optional.empty());
+        when(repository.findByMailAndEliminadoIsFalse(testRequest.mail())).thenReturn(Optional.empty());
         when(repository.save(any(Usuario.class))).thenReturn(testUsuario);
         // Act
         var result = service.save(testRequest);
@@ -83,7 +82,7 @@ class UsuarioServiceImplTest {
     @Test
     void save_existente() {
         // Arrange
-        when(repository.findByMail(testRequest.mail())).thenReturn(Optional.of(testUsuario));
+        when(repository.findByMailAndEliminadoIsFalse(testRequest.mail())).thenReturn(Optional.of(testUsuario));
         // Act & Assert
         assertThrows(EntidadExistenteException.class, () -> service.save(testRequest));
     }
@@ -108,7 +107,7 @@ class UsuarioServiceImplTest {
         var result = service.findAll();
         // Assert
         assertNotNull(result);
-        assertEquals(testResponse, result.get(0));
+        assertEquals(testResponse, result.getFirst());
     }
 
     @Test
@@ -150,7 +149,7 @@ class UsuarioServiceImplTest {
     @Test
     void findByEmail() {
         // Arrange
-        when(repository.findByMail(testUsuario.getMail())).thenReturn(Optional.of(testUsuario));
+        when(repository.findByMailAndEliminadoIsFalse(testUsuario.getMail())).thenReturn(Optional.of(testUsuario));
         // Act
         var result = service.findByEmail(testUsuario.getMail());
         // Assert

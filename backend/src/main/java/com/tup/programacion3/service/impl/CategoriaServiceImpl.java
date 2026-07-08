@@ -59,7 +59,7 @@ public class CategoriaServiceImpl extends AbstractService<Categoria> implements 
     }
 
     private void verificarExistente(CategoriaRequestDTO request, Long id) throws EntidadExistenteException {
-        Optional<Categoria> existente = repository.findByNombreIgnoreCase(request.nombre()).filter(c -> !c.isEliminado());
+        Optional<Categoria> existente = repository.findByNombreIgnoreCase(request.nombre());
         if (existente.isPresent() && !existente.get().getId().equals(id)) {
             throw new EntidadExistenteException("Ya existe una categoría con ese nombre");
         }

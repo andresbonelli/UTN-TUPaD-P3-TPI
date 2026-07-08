@@ -115,7 +115,7 @@ public class AuthServiceImplTest {
     @Test
     void login_Exito() throws CredencialesInvalidasException {
         // Arrange
-        when(usuarioRepository.findByMail(loginRequest.mail())).thenReturn(Optional.of(testUsuario));
+        when(usuarioRepository.findByMailAndEliminadoIsFalse(loginRequest.mail())).thenReturn(Optional.of(testUsuario));
         when(passwordEncoder.matches(loginRequest.clave(), testUsuario.getHashClave())).thenReturn(true);
         when(jwtUtil.createToken(any(UsuarioResponseDTO.class))).thenReturn("mockedToken");
         when(jwtUtil.getExpirationTime()).thenReturn(3600000L);
@@ -131,7 +131,7 @@ public class AuthServiceImplTest {
     @Test
     void login_UsuarioNoEncontrado() {
         // Arrange
-        when(usuarioRepository.findByMail(loginRequest.mail())).thenReturn(Optional.empty());
+        when(usuarioRepository.findByMailAndEliminadoIsFalse(loginRequest.mail())).thenReturn(Optional.empty());
         // Act & Assert
         assertThrows(CredencialesInvalidasException.class, () -> service.login(loginRequest));
     }
@@ -140,7 +140,7 @@ public class AuthServiceImplTest {
     void login_UsuarioEliminado() {
         // Arrange
         testUsuario.borradoLogico();
-        when(usuarioRepository.findByMail(loginRequest.mail())).thenReturn(Optional.of(testUsuario));
+        when(usuarioRepository.findByMailAndEliminadoIsFalse(loginRequest.mail())).thenReturn(Optional.of(testUsuario));
         // Act & Assert
         assertThrows(CredencialesInvalidasException.class, () -> service.login(loginRequest));
     }
@@ -148,7 +148,7 @@ public class AuthServiceImplTest {
     @Test
     void login_ClaveIncorrecta() {
         // Arrange
-        when(usuarioRepository.findByMail(loginRequest.mail())).thenReturn(Optional.of(testUsuario));
+        when(usuarioRepository.findByMailAndEliminadoIsFalse(loginRequest.mail())).thenReturn(Optional.of(testUsuario));
         when(passwordEncoder.matches(loginRequest.clave(), testUsuario.getHashClave())).thenReturn(false);
         // Act & Assert
         assertThrows(CredencialesInvalidasException.class, () -> service.login(loginRequest));

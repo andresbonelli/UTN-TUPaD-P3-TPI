@@ -27,7 +27,7 @@ public class UsuarioServiceImpl extends AbstractService<Usuario> implements Usua
     @Override
     @Transactional
     public UsuarioResponseDTO save(UsuarioRequestDTO request) throws EntidadExistenteException {
-        Optional<Usuario> existente = repository.findByMail(request.mail().toLowerCase());
+        Optional<Usuario> existente = repository.findByMailAndEliminadoIsFalse(request.mail().toLowerCase());
         if (existente.isPresent()) {
             throw new EntidadExistenteException("Ya existe un usuario registrado con ese mail");
         }
@@ -75,8 +75,7 @@ public class UsuarioServiceImpl extends AbstractService<Usuario> implements Usua
 
     @Override
     public UsuarioResponseDTO findByEmail(String email) {
-        return repository.findByMail(email.toLowerCase())
-                .filter(usuario -> !usuario.isEliminado())
+        return repository.findByMailAndEliminadoIsFalse(email.toLowerCase())
                 .map(UsuarioResponseDTO::toDto)
                 .orElse(null);
     }
