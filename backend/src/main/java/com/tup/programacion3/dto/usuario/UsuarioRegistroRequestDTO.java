@@ -20,11 +20,11 @@ public record UsuarioRegistroRequestDTO (
         @Pattern(regexp = "\\d+", message = "Formato de celular inválido")
         String celular,
 
-        @Size(min = 4, message = "La clave debe tener al menos 4 caracteres")
+        @Size(min = 6, message = "La clave debe tener al menos 6 caracteres")
         @NotBlank(message = "La clave es obligatoria")
         String clave,
 
-        @Size(min = 4, message = "La clave debe tener al menos 4 caracteres")
+        @Size(min = 6, message = "La clave debe tener al menos 6 caracteres")
         @NotBlank(message = "Debes confirmar tu clave")
         String confirmarClave
 ){
